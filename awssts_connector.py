@@ -110,7 +110,9 @@ class AwsSecureTokenServiceConnector(BaseConnector):
 
                 self._client = client("sts", region_name=self._region, config=boto_config)
         except Exception as e:
-            return action_result.set_status(phantom.APP_ERROR, f"Could not create boto3 client: {e}")
+            return action_result.set_status(
+                phantom.APP_ERROR, f"Could not create boto3 client: {e}"
+            )
 
         return phantom.APP_SUCCESS
 
@@ -136,12 +138,16 @@ class AwsSecureTokenServiceConnector(BaseConnector):
         try:
             boto_func = getattr(self._client, method)
         except AttributeError:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Invalid method: {method}"), None)
+            return RetVal(
+                action_result.set_status(phantom.APP_ERROR, f"Invalid method: {method}"), None
+            )
 
         try:
             resp_json = boto_func(**kwargs)
         except Exception as e:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, "boto3 call to STS failed", e), None)
+            return RetVal(
+                action_result.set_status(phantom.APP_ERROR, "boto3 call to STS failed", e), None
+            )
 
         return phantom.APP_SUCCESS, self._sanitize_dates(resp_json)
 
@@ -193,14 +199,20 @@ class AwsSecureTokenServiceConnector(BaseConnector):
             )
         else:
             ret_val, resp_json = self._make_boto_call(
-                action_result, "assume_role", RoleSessionName=role_session_name, RoleArn=role_arn, DurationSeconds=role_session_duration
+                action_result,
+                "assume_role",
+                RoleSessionName=role_session_name,
+                RoleArn=role_arn,
+                DurationSeconds=role_session_duration,
             )
         if phantom.is_fail(ret_val):
             return action_result.get_status()
 
         action_result.add_data(resp_json)
 
-        self.save_progress(f"Action handler for: {self.get_action_identifier()} has finished successfully")
+        self.save_progress(
+            f"Action handler for: {self.get_action_identifier()} has finished successfully"
+        )
 
         return action_result.set_status(phantom.APP_SUCCESS, ASSUME_ROLE_SUCCESS_MSG.format(region))
 
@@ -239,7 +251,9 @@ def main():
     argparser.add_argument("input_test_json", help="Input Test JSON file")
     argparser.add_argument("-u", "--username", help="username", required=False)
     argparser.add_argument("-p", "--password", help="password", required=False)
-    argparser.add_argument("-v", "--verify", action="store_true", help="verify", required=False, default=False)
+    argparser.add_argument(
+        "-v", "--verify", action="store_true", help="verify", required=False, default=False
+    )
 
     args = argparser.parse_args()
     session_id = None
@@ -272,7 +286,9 @@ def main():
             headers["Referer"] = login_url
 
             print("Logging into Platform to get the session id")
-            r2 = requests.post(login_url, verify=verify, data=data, headers=headers, timeout=DEFAULT_TIMEOUT)
+            r2 = requests.post(
+                login_url, verify=verify, data=data, headers=headers, timeout=DEFAULT_TIMEOUT
+            )
             session_id = r2.cookies["sessionid"]
         except Exception as e:
             print("Unable to get session id from the platform. Error: " + str(e))
