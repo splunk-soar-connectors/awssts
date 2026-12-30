@@ -24,7 +24,7 @@ from botocore.config import Config
 from phantom.action_result import ActionResult
 from phantom.base_connector import BaseConnector
 
-from awssts_consts import *
+import awssts_consts as consts
 
 
 class RetVal(tuple):
@@ -49,7 +49,7 @@ class AwsSecureTokenServiceConnector(BaseConnector):
 
         config = self.get_config()
 
-        self._region = STS_REGION_DICT.get(config["region"])
+        self._region = consts.STS_REGION_DICT.get(config["region"])
         if not self._region:
             return self.set_status(phantom.APP_ERROR, "Specified region is not valid")
 
@@ -64,18 +64,20 @@ class AwsSecureTokenServiceConnector(BaseConnector):
         if config.get("use_role"):
             credentials = self._handle_get_ec2_role()
             if not credentials:
-                return self.set_status(phantom.APP_ERROR, ASSUME_ROLE_CREDENTIALS_FAILURE_MSG)
+                return self.set_status(
+                    phantom.APP_ERROR, consts.ASSUME_ROLE_CREDENTIALS_FAILURE_MSG
+                )
             self._access_key = credentials.access_key
             self._secret_key = credentials.secret_key
             self._token = credentials.token
 
             return phantom.APP_SUCCESS
 
-        self._access_key = config.get(STS_JSON_ACCESS_KEY)
-        self._secret_key = config.get(STS_JSON_SECRET_KEY)
+        self._access_key = config.get(consts.STS_JSON_ACCESS_KEY)
+        self._secret_key = config.get(consts.STS_JSON_SECRET_KEY)
 
         if not (self._access_key and self._secret_key):
-            return self.set_status(phantom.APP_ERROR, ASSUME_ROLE_BAD_ASSET_CONFIG_MSG)
+            return self.set_status(phantom.APP_ERROR, consts.ASSUME_ROLE_BAD_ASSET_CONFIG_MSG)
 
         return phantom.APP_SUCCESS
 
@@ -90,7 +92,7 @@ class AwsSecureTokenServiceConnector(BaseConnector):
             boto_config = Config(proxies=self._proxy)
 
         if new_region:
-            self._region = STS_REGION_DICT.get(new_region)
+            self._region = consts.STS_REGION_DICT.get(new_region)
 
         try:
             if self._access_key and self._secret_key:
@@ -172,14 +174,16 @@ class AwsSecureTokenServiceConnector(BaseConnector):
 
         action_result = self.add_action_result(ActionResult(dict(param)))
 
-        role_session_name = param.get("role_session_name", DEFAULT_ROLE_SESSION_NAME)
+        role_session_name = param.get("role_session_name", consts.DEFAULT_ROLE_SESSION_NAME)
         external_id = param.get("external_id")
         role_arn = param.get("role_arn")
-        role_session_duration = param.get("role_session_duration", DEFAULT_ROLE_SESSION_DURATION)
+        role_session_duration = param.get(
+            "role_session_duration", consts.DEFAULT_ROLE_SESSION_DURATION
+        )
         region = param.get("region")
         if not region:
             region = self._region
-            for region_name, region_value in STS_REGION_DICT.items():
+            for region_name, region_value in consts.STS_REGION_DICT.items():
                 if region_value == region:
                     region = region_name
 
@@ -214,7 +218,9 @@ class AwsSecureTokenServiceConnector(BaseConnector):
             f"Action handler for: {self.get_action_identifier()} has finished successfully"
         )
 
-        return action_result.set_status(phantom.APP_SUCCESS, ASSUME_ROLE_SUCCESS_MSG.format(region))
+        return action_result.set_status(
+            phantom.APP_SUCCESS, consts.ASSUME_ROLE_SUCCESS_MSG.format(region)
+        )
 
     def handle_action(self, param):
         ret_val = phantom.APP_SUCCESS
@@ -273,7 +279,7 @@ def main():
             login_url = AwsSecureTokenServiceConnector._get_phantom_base_url() + "/login"
 
             print("Accessing the Login page")
-            r = requests.get(login_url, verify=verify, timeout=DEFAULT_TIMEOUT)
+            r = requests.get(login_url, verify=verify, timeout=consts.DEFAULT_TIMEOUT)
             csrftoken = r.cookies["csrftoken"]
 
             data = dict()
@@ -287,7 +293,7 @@ def main():
 
             print("Logging into Platform to get the session id")
             r2 = requests.post(
-                login_url, verify=verify, data=data, headers=headers, timeout=DEFAULT_TIMEOUT
+                login_url, verify=verify, data=data, headers=headers, timeout=consts.DEFAULT_TIMEOUT
             )
             session_id = r2.cookies["sessionid"]
         except Exception as e:
