@@ -7,7 +7,7 @@
     "logo": "logo_awssts.svg",
     "logo_dark": "logo_awssts_dark.svg",
     "product_name": "Security Token Service",
-    "python_version": "3.9, 3.13",
+    "python_version": "3.13",
     "fips_compliant": true,
     "product_version_regex": ".*",
     "publisher": "Splunk",
@@ -16,7 +16,7 @@
     "utctime_updated": "2026-09-14T21:31:22.689695Z",
     "package_name": "phantom_awssts",
     "main_module": "awssts_connector.py",
-    "min_phantom_version": "6.3.0",
+    "min_phantom_version": "7.0.0",
     "app_wizard_version": "1.0.0",
     "latest_tested_versions": [
         "Cloud API, September 23, 2021"
@@ -363,26 +363,6 @@
             "versions": "EQ(*)"
         }
     ],
-    "pip39_dependencies": {
-        "wheel": [
-            {
-                "module": "boto3",
-                "input_file": "wheels/py3/boto3-1.40.10-py3-none-any.whl"
-            },
-            {
-                "module": "botocore",
-                "input_file": "wheels/py3/botocore-1.40.10-py3-none-any.whl"
-            },
-            {
-                "module": "jmespath",
-                "input_file": "wheels/py3/jmespath-1.1.0-py3-none-any.whl"
-            },
-            {
-                "module": "s3transfer",
-                "input_file": "wheels/py3/s3transfer-0.13.1-py3-none-any.whl"
-            }
-        ]
-    },
     "pip313_dependencies": {
         "wheel": [
             {
