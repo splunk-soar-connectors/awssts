@@ -160,7 +160,7 @@ class AwsSecureTokenServiceConnector(BaseConnector):
         if not self._create_client(action_result):
             return action_result.get_status()
 
-        ret_val, resp_json = self._make_boto_call(action_result, "get_caller_identity")
+        ret_val, _resp_json = self._make_boto_call(action_result, "get_caller_identity")
 
         if phantom.is_fail(ret_val):
             self.save_progress("Test Connectivity Failed.")
