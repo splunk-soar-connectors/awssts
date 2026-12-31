@@ -1,7 +1,7 @@
 # AWS Security Token Service
 
 Publisher: Splunk <br>
-Connector Version: 2.0.0 <br>
+Connector Version: 2.0.1 <br>
 Product Vendor: AWS <br>
 Product Name: Security Token Service <br>
 Minimum Product Version: 7.0.0
