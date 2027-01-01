@@ -1,4 +1,4 @@
-# File: awssts_connector.py
+# This source file is awssts_connector.py.
 #
 # Copyright (c) 2021-2026 Splunk Inc.
 #
